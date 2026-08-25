@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diana Nakasone — Customer Experience & Operaciones</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --coral: #FF5A5F;
+    --sun: #FFC857;
+    --turq: #00C2A8;
+    --violet: #7B61FF;
+    --ink: #1B1E3A;
+    --ink-soft: #5B5F7A;
+    --paper: #FAFAF8;
+    --paper-2: #F1F0FB;
+    font-size: 16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior:auto !important;}
+  }
+  a{color:inherit;}
+  .wrap{max-width: 1080px; margin:0 auto; padding: 0 32px;}
+  h1,h2,h3{font-family:'Bricolage Grotesque', sans-serif; letter-spacing:-0.01em;}
+  :focus-visible{outline: 3px solid var(--violet); outline-offset: 3px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    padding: 96px 0 0;
+    background: linear-gradient(120deg, #EDE9FF 0%, #FFE9D6 55%, #FFF3D6 100%);
+    overflow: hidden;
+  }
+  .blob{
+    position:absolute;
+    border-radius: 50%;
+    filter: blur(50px);
+    opacity: 0.55;
+  }
+  .blob-1{ width:340px; height:340px; background:var(--violet); top:-140px; right:-80px; }
+  .blob-2{ width:260px; height:260px; background:var(--coral); bottom:-100px; left:-60px; opacity:0.4; }
+
+  .eyebrow{
+    position:relative;
+    font-family:'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--violet);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom: 22px;
+    font-weight:600;
+  }
+  .eyebrow .dot{
+    width:8px; height:8px; border-radius:50%; background: var(--turq);
+    animation: blink 1.6s ease-in-out infinite;
+  }
+  @keyframes blink{ 0%,100%{opacity:1;} 50%{opacity:0.3;} }
+
+  .hero h1{
+    position:relative;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 800;
+    line-height: 1.02;
+    color: var(--ink);
+  }
+  .hero h1 .hl{
+    background: linear-gradient(100deg, var(--violet), var(--coral) 60%, var(--sun));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-sub{
+    position:relative;
+    margin-top: 26px;
+    font-size: 1.12rem;
+    color: var(--ink-soft);
+    max-width: 50ch;
+    line-height:1.65;
+  }
+  .hero-tags{
+    position:relative;
+    margin-top:28px;
+    display:flex; gap:10px; flex-wrap:wrap;
+  }
+  .pill{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.74rem;
+    font-weight:500;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    box-shadow: 0 2px 0 rgba(27,30,58,0.08);
+  }
+
+  /* waveform divider */
+  .waveform{
+    position:relative;
+    display:flex;
+    align-items:flex-end;
+    gap: 4px;
+    height: 64px;
+    margin-top: 56px;
+    padding: 0 32px;
+    max-width: 1080px;
+    margin-left:auto; margin-right:auto;
+  }
+  .waveform span{
+    flex:1;
+    max-width: 6px;
+    border-radius: 3px;
+    background: var(--violet);
+    animation: wave 1.4s ease-in-out infinite;
+  }
+  @keyframes wave{
+    0%,100%{ transform: scaleY(0.35); }
+    50%{ transform: scaleY(1); }
+  }
+
+  /* ---------- SECTIONS GENERAL ---------- */
+  section{ padding: 80px 0; }
+  .section-head{
+    display:flex; align-items:baseline; gap:14px; margin-bottom:44px;
+  }
+  .section-num{
+    font-family:'IBM Plex Mono', monospace;
+    color: var(--violet);
+    font-size:0.85rem;
+    font-weight:600;
+  }
+  .section-title{ font-size: 1.7rem; font-weight:700; }
+  .section-line{ flex:1; height:1px; background: #E4E2F5; }
+
+  /* ---------- ABOUT ---------- */
+  .about{
+    display:grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 56px;
+    align-items:center;
+  }
+  .about p{ color: var(--ink-soft); line-height:1.8; font-size:1.02rem; }
+  .about p + p{ margin-top:16px; }
+  .avatar-mark{
+    width: 100%;
+    max-width: 300px;
+    aspect-ratio: 1;
+    margin: 0 auto;
+    border-radius: 40% 60% 55% 45% / 45% 40% 60% 55%;
+    background: linear-gradient(150deg, var(--violet), var(--coral) 55%, var(--sun));
+    display:flex; align-items:center; justify-content:center;
+    box-shadow: 0 30px 60px -24px rgba(123,97,255,0.45);
+  }
+  .avatar-mark span{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-weight:800;
+    font-size: 3.4rem;
+    color: #fff;
+  }
+
+  /* ---------- DOMINIO (domain cards) ---------- */
+  .domain-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .domain-card{
+    border-radius: 18px;
+    padding: 28px 24px;
+    color: #fff;
+    min-height: 200px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    transition: transform .2s ease;
+  }
+  .domain-card:hover{ transform: translateY(-4px); }
+  .domain-card:nth-child(6n+1){ background: linear-gradient(150deg, var(--violet), #5B45E0); }
+  .domain-card:nth-child(6n+2){ background: linear-gradient(150deg, var(--coral), #E23F44); }
+  .domain-card:nth-child(6n+3){ background: linear-gradient(150deg, var(--turq), #009C86); }
+  .domain-card:nth-child(6n+4){ background: linear-gradient(150deg, var(--sun), #F2A400); color: var(--ink); }
+  .domain-card:nth-child(6n+5){ background: linear-gradient(150deg, #FF8FA3, #E85D75); }
+  .domain-card:nth-child(6n+6){ background: linear-gradient(150deg, #5FC9F3, #2E9FDB); }
+  .domain-num{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; opacity:0.8; }
+  .domain-card h3{ font-size:1.15rem; margin-top:10px; }
+  .domain-card p{ font-size:0.88rem; line-height:1.55; margin-top:10px; opacity:0.92; }
+
+  /* ---------- EXPERIENCE / TIMELINE ---------- */
+  .route{ position:relative; padding-left: 34px; }
+  .route::before{
+    content:"";
+    position:absolute; left:9px; top:6px; bottom:6px; width:2px;
+    background: repeating-linear-gradient(to bottom, #D9D6F2 0 6px, transparent 6px 12px);
+  }
+  .stop{ position:relative; padding-bottom:44px; }
+  .stop:last-child{ padding-bottom:0; }
+  .stop::before{
+    content:"";
+    position:absolute; left:-34px; top:4px;
+    width:18px; height:18px; border-radius:50%;
+    background: var(--paper);
+    border: 3px solid var(--violet);
+  }
+  .stop:nth-child(2)::before{ border-color: var(--coral); }
+  .stop:nth-child(3)::before{ border-color: var(--turq); }
+  .stop-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .stop-role{ font-family:'Bricolage Grotesque', sans-serif; font-weight:700; font-size:1.15rem; }
+  .stop-years{ font-family:'IBM Plex Mono', monospace; font-size:0.78rem; color: var(--ink-soft); }
+  .stop-desc{ color: var(--ink-soft); margin-top:10px; line-height:1.65; max-width: 62ch; }
+  .tag-row{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+  .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    background: var(--paper-2);
+    color: var(--ink-soft);
+    padding: 5px 10px;
+    border-radius: 999px;
+  }
+
+  /* ---------- METRICS ---------- */
+  .metrics-grid{
+    display:grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .metric{
+    background:#fff;
+    border-radius:16px;
+    padding: 26px 22px;
+    box-shadow: 0 2px 0 rgba(27,30,58,0.06);
+    border-top: 5px solid var(--violet);
+  }
+  .metric:nth-child(2){ border-top-color: var(--coral); }
+  .metric:nth-child(3){ border-top-color: var(--turq); }
+  .metric:nth-child(4){ border-top-color: var(--sun); }
+  .metric .num{
+    font-family:'Bricolage Grotesque', sans-serif;
+    font-size: 2.3rem;
+    font-weight:800;
+    color: var(--ink);
+    line-height:1;
+  }
+  .metric .lbl{
+    margin-top:10px;
+    font-size:0.85rem;
+    color: var(--ink-soft);
+    line-height:1.45;
+  }
+
+  /* ---------- CONTACT / CHAT BUBBLE ---------- */
+  .bubble{
+    position:relative;
+    max-width: 640px;
+    margin: 0 auto;
+    background: var(--ink);
+    color:#fff;
+    border-radius: 28px 28px 28px 6px;
+    padding: 44px 48px;
+  }
+  .bubble h3{ font-size:1.5rem; margin-bottom:12px; }
+  .bubble p{ color:#C7C6DE; line-height:1.65; max-width:48ch; }
+  .contact-links{
+    margin-top:28px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .contact-links a{
+    text-decoration:none;
+    font-weight:600;
+    font-size:0.92rem;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: linear-gradient(100deg, var(--violet), var(--coral));
+    color:#fff;
+    display:inline-flex; align-items:center; gap:8px;
+    transition: transform .15s ease;
+  }
+  .contact-links a.ghost{
+    background: transparent;
+    border: 1px solid #45496B;
+    color:#fff;
+  }
+  .contact-links a:hover{ transform: translateY(-2px); }
+
+  footer{
+    text-align:center;
+    padding: 40px 0 56px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:0.72rem;
+    color: var(--ink-soft);
+    letter-spacing:0.05em;
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .domain-grid{ grid-template-columns: repeat(2, 1fr); }
+    .metrics-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 700px){
+    .domain-grid{ grid-template-columns: 1fr; }
+  }
+  @media (max-width: 860px){
+    .about{ grid-template-columns:1fr; }
+    .avatar-mark{ order:-1; max-width:180px; }
+  }
+  @media (max-width: 560px){
+    .wrap{ padding:0 20px; }
+    .domain-grid{ grid-template-columns: 1fr; }
+    .metrics-grid{ grid-template-columns: 1fr 1fr; }
+    .bubble{ padding: 32px 26px; }
+    .waveform{ padding:0 20px; height:44px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <header class="hero">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="wrap">
+      <div class="eyebrow"><span class="dot"></span> LIMA, PERÚ — DISPONIBLE PARA NUEVOS RETOS</div>
+      <h1>Diana Nakasone<br><span class="hl">Customer Experience & Contact Center</span></h1>
+      <p class="hero-sub">Diseño operaciones de atención donde cada llamada se resuelve con calidez y datos: escucho, mido y ajusto procesos hasta que la experiencia del cliente deje de ser un problema y se convierta en una ventaja.</p>
+      <div class="hero-tags">
+        <span class="pill">Experiencia del cliente</span>
+        <span class="pill">Operaciones de contact center</span>
+        <span class="pill">Liderazgo de equipos</span>
+        <span class="pill">Mejora continua</span>
+      </div>
+    </div>
+    <div class="waveform" id="waveform"></div>
+  </header>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about">
+      <div>
+        <div class="section-head">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Perfil</h2>
+          <span class="section-line"></span>
+        </div>
+        <p>Diana lidera equipos de atención donde cada interacción es una oportunidad de recuperar confianza. Su trabajo conecta datos de operación diaria —tiempos de espera, resolución en primer contacto, satisfacción— con decisiones concretas de proceso y de equipo.</p>
+        <p>Con base en Lima, coordina turnos, discute con su equipo los casos difíciles uno por uno y traduce métricas de servicio en mejoras que el cliente realmente nota.</p>
+      </div>
+      <div class="avatar-mark"><span>DN</span></div>
+    </div>
+  </section>
+
+  <!-- DOMINIO -->
+  <section id="dominio" style="background:var(--paper-2);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">02</span>
+        <h2 class="section-title">Áreas de dominio</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="domain-grid">
+        <div class="domain-card">
+          <span class="domain-num">01</span>
+          <div>
+            <h3>Experiencia del cliente</h3>
+            <p>Mapeo de journeys, diseño de guiones y protocolos, gestión de quejas y escalamientos.</p>
+          </div>
+        </div>
+        <div class="domain-card">
+          <span class="domain-num">02</span>
+          <div>
+            <h3>Operaciones de contact center</h3>
+            <p>Forecasting, planificación de turnos (WFM), cumplimiento de SLA y capacidad de atención.</p>
+          </div>
+        </div>
+        <div class="domain-card">
+          <span class="domain-num">03</span>
+          <div>
+            <h3>Liderazgo de equipo</h3>
+            <p>Coaching, desarrollo de agentes y gestión de clima laboral en operaciones 24/7.</p>
+          </div>
+        </div>
+        <div class="domain-card">
+          <span class="domain-num">04</span>
+          <div>
+            <h3>Datos & mejora continua</h3>
+            <p>Reportería de CSAT, NPS y SLA; identificación de causas raíz y ajustes de proceso.</p>
+          </div>
+        </div>
+        <div class="domain-card">
+          <span class="domain-num">05</span>
+          <div>
+            <h3>Resolución de problemas</h3>
+            <p>Diagnóstico de causa raíz ante incidencias recurrentes y diseño de soluciones que no vuelven a repetirse.</p>
+          </div>
+        </div>
+        <div class="domain-card">
+          <span class="domain-num">06</span>
+          <div>
+            <h3>Manejo de proyectos</h3>
+            <p>Planificación e implementación de iniciativas de mejora, con hitos, responsables y seguimiento hasta el cierre.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">03</span>
+        <h2 class="section-title">Trayectoria</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="route">
+        <div class="stop">
+          <div class="stop-head">
+            <span class="stop-role">Supervisora de Operaciones, Contact Center</span>
+            <span class="stop-years">2023 — presente</span>
+          </div>
+          <p class="stop-desc">Supervisa la operación diaria de un equipo de agentes de atención al cliente, gestionando forecast de demanda, cumplimiento de SLA y planes de mejora continua sobre CSAT y NPS.</p>
+          <div class="tag-row">
+            <span class="tag">WFM & Forecasting</span>
+            <span class="tag">Gestión de SLA</span>
+            <span class="tag">Coaching de equipo</span>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="stop-head">
+            <span class="stop-role">Analista de Experiencia del Cliente</span>
+            <span class="stop-years">2021 — 2023</span>
+          </div>
+          <p class="stop-desc">Analizó journeys del cliente para identificar puntos de fricción recurrentes, proponiendo ajustes de guion, IVR y escalamiento que redujeron el reintento de llamadas.</p>
+          <div class="tag-row">
+            <span class="tag">Customer Journey</span>
+            <span class="tag">Análisis de datos</span>
+            <span class="tag">Diseño de IVR</span>
+          </div>
+        </div>
+        <div class="stop">
+          <div class="stop-head">
+            <span class="stop-role">Agente Senior de Atención al Cliente</span>
+            <span class="stop-years">2018 — 2021</span>
+          </div>
+          <p class="stop-desc">Atendió consultas y resolvió incidencias de servicio, formando parte del equipo de mentores para nuevos ingresos.</p>
+          <div class="tag-row">
+            <span class="tag">Atención al cliente</span>
+            <span class="tag">Resolución en primer contacto</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- METRICS -->
+  <section id="metrics" style="background:var(--paper-2);">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="section-num">04</span>
+        <h2 class="section-title">Indicadores de impacto</h2>
+        <span class="section-line"></span>
+      </div>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="num">96%</div>
+          <div class="lbl">Satisfacción del cliente (CSAT) en el equipo a cargo</div>
+        </div>
+        <div class="metric">
+          <div class="num">+18</div>
+          <div class="lbl">Puntos de NPS ganados en el último ciclo</div>
+        </div>
+        <div class="metric">
+          <div class="num">22</div>
+          <div class="lbl">Agentes bajo supervisión directa</div>
+        </div>
+        <div class="metric">
+          <div class="num">−31%</div>
+          <div class="lbl">Reducción de llamadas repetidas por caso</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="bubble">
+        <h3>Conversemos</h3>
+        <p>Si buscas a alguien que combine cercanía con el cliente y disciplina operativa, escríbeme.</p>
+        <div class="contact-links">
+          <a href="mailto:diana.nakasone@example.com">Escribir un correo →</a>
+          <a class="ghost" href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    DIANA NAKASONE — CUSTOMER EXPERIENCE & CONTACT CENTER OPERATIONS · LIMA, PERÚ
+  </footer>
+
+<script>
+  const wf = document.getElementById('waveform');
+  const bars = 60;
+  for(let i=0;i<bars;i++){
+    const el = document.createElement('span');
+    const h = 14 + Math.round(Math.sin(i/3) * 10) + Math.round(Math.random()*14);
+    el.style.height = h + 'px';
+    el.style.animationDelay = (i * 0.03) + 's';
+    const colors = ['#7B61FF','#FF5A5F','#00C2A8','#FFC857'];
+    el.style.background = colors[i % colors.length];
+    wf.appendChild(el);
+  }
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.waveform span').forEach(s => s.style.animation = 'none');
+  }
+</script>
+
+</body>
+</html>
